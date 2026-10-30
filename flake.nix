@@ -60,6 +60,10 @@
         android-cli = final.callPackage ./pkgs/android-cli.nix { };
       };
 
+      herdrCoreOverlay = final: prev: {
+        herdr-core = final.callPackage ./pkgs/herdr-core.nix { };
+      };
+
       bunVersion = "1.4.0";
       bunOverlay = final: prev: {
         # nixpkgs is still on 1.3.13.
@@ -213,8 +217,7 @@
         inputs.nix-homebrew.darwinModules.nix-homebrew
         ./modules/nix-homebrew.nix
         ./modules/mount-realme.nix
-        ./modules/herdr-daemon.nix
-        { nixpkgs.overlays = [ androidCliOverlay bunOverlay ]; }
+        { nixpkgs.overlays = [ androidCliOverlay bunOverlay herdrCoreOverlay ]; }
         neru.darwinModules.default
         { nixpkgs.overlays = [ neru.overlays.default ]; }
         { services.neru.enable = true; }

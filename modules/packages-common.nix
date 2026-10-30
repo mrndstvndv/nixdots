@@ -9,6 +9,7 @@
 
   home.packages = [
     pkgs.lazygit
+    pkgs.herdr-core
     pkgs.gh
     pkgs.git
     pkgs.uv

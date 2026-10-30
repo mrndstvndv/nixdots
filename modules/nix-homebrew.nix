@@ -122,7 +122,6 @@ in
     ];
 
     brews = [
-      "herdr"
       "go"
       "smctemp"
       "jadx"
