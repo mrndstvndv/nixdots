@@ -1,7 +1,6 @@
 { pkgs, lib, ... }:
 
 let
-  realmeUuid = "F6DFCF4D-2D36-4697-85A3-A7AAD0B064EA";
   mountRealme = pkgs.writeTextFile {
     name = "mount-realme";
     executable = true;
@@ -38,21 +37,6 @@ in
 
     /usr/bin/install -d -m 0755 /usr/local/sbin
     /usr/bin/install -m 0755 ${mountRealme} /usr/local/sbin/mount-realme
-
-    # Remove the temporary fstab workaround; the daemon retries after login
-    # instead of relying on diskarbitrationd's pre-console mount policy.
-    FSTAB=/etc/fstab
-    FSTAB_TMP="$FSTAB.nixdots"
-    REALME_UUID="${realmeUuid}"
-    if [ -f "$FSTAB" ]; then
-      /usr/bin/awk -v uuid="$REALME_UUID" '$1 != "UUID=" uuid { print }' "$FSTAB" > "$FSTAB_TMP"
-      # Rewrite in place when the content differs. `install` unlinks the old
-      # file first, which has hung activation on this one.
-      if ! /usr/bin/cmp -s "$FSTAB_TMP" "$FSTAB"; then
-        /bin/cat "$FSTAB_TMP" > "$FSTAB"
-      fi
-      /bin/rm -f "$FSTAB_TMP"
-    fi
   '';
 
   launchd.daemons.mount-realme = {
