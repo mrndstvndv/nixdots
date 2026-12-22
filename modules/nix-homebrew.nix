@@ -1,4 +1,4 @@
-{ lib, pkgs, brew-src, homebrew-nikitabobko, homebrew-thermalforge, ... }:
+{ lib, pkgs, brew-src, homebrew-thermalforge, ... }:
 let
   # Upstream thermalforge formula is broken in three ways: requires full
   # Xcode.app (CLT's swift suffices), v0.1.0 tag is missing the icon files,
@@ -8,15 +8,6 @@ let
     cp -r ${homebrew-thermalforge} $out
     chmod -R u+w $out
     cp ${../pkgs/thermalforge.rb} $out/Formula/thermalforge.rb
-  '';
-
-  # Homebrew 6 removed `must_succeed` from install-step `run`, but the
-  # mutable AeroSpace tap still emits it. Keep this tap declarative and patch
-  # the generated cask until upstream catches up.
-  aerospace-tap = pkgs.runCommandLocal "homebrew-tap-nikitabobko" { } ''
-    cp -r ${homebrew-nikitabobko} $out
-    chmod -R u+w $out
-    cp ${../pkgs/aerospace.rb} $out/Casks/aerospace.rb
   '';
 in
 {
@@ -50,7 +41,6 @@ in
     # Keep patched taps in Nix. Homebrew owns the other clones so `brew update`
     # can advance their metadata without changing the flake.
     taps = {
-      "nikitabobko/homebrew-tap" = aerospace-tap;
       "ProducerGuy/homebrew-tap" = thermalforge-tap;
     };
 
@@ -66,8 +56,6 @@ in
         "egoist/tap"
         "ProducerGuy/homebrew-tap"
         "ProducerGuy/tap"
-        "nikitabobko/homebrew-tap"
-        "nikitabobko/tap"
       ];
     };
   };
@@ -108,7 +96,6 @@ in
       "narugit/homebrew-tap"
       "egoist/homebrew-tap"
       "ProducerGuy/homebrew-tap"
-      "nikitabobko/homebrew-tap"
     ];
 
     # Lifecycle automation
@@ -135,7 +122,6 @@ in
       "telegram"
       "codex"
       "zed-delta"
-      "nikitabobko/tap/aerospace"
       "claude-code@latest"
       "kde-connect"
       # Removed from homebrew-core; now shipped as a cask.

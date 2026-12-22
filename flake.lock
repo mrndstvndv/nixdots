@@ -37,86 +37,6 @@
         "type": "github"
       }
     },
-    "homebrew-cask": {
-      "flake": false,
-      "locked": {
-        "lastModified": 1797658342,
-        "narHash": "sha256-8jXp1g8U/hXwieFlWltvE5PRlFkI+nuulVwtScPio5E=",
-        "owner": "homebrew",
-        "repo": "homebrew-cask",
-        "rev": "62c458234475f9885ddc4bcaa396f69a964da727",
-        "type": "github"
-      },
-      "original": {
-        "owner": "homebrew",
-        "repo": "homebrew-cask",
-        "type": "github"
-      }
-    },
-    "homebrew-core": {
-      "flake": false,
-      "locked": {
-        "lastModified": 1797659756,
-        "narHash": "sha256-jqkn5on1logA7d00aapwd78hTqK9LNAKrK70ayL97h4=",
-        "owner": "homebrew",
-        "repo": "homebrew-core",
-        "rev": "bc289d1f9e09ada197775ac793f74996844b1cf2",
-        "type": "github"
-      },
-      "original": {
-        "owner": "homebrew",
-        "repo": "homebrew-core",
-        "type": "github"
-      }
-    },
-    "homebrew-egoist": {
-      "flake": false,
-      "locked": {
-        "lastModified": 1788683704,
-        "narHash": "sha256-HRs4P1ddXbrrheHH4PC/L0ZYckf3XwaPzInnROOcnTQ=",
-        "owner": "egoist",
-        "repo": "homebrew-tap",
-        "rev": "e4cbd445165e2bad4481248b5ebcaa0ea511898a",
-        "type": "github"
-      },
-      "original": {
-        "owner": "egoist",
-        "repo": "homebrew-tap",
-        "type": "github"
-      }
-    },
-    "homebrew-nikitabobko": {
-      "flake": false,
-      "locked": {
-        "lastModified": 1797339211,
-        "narHash": "sha256-WNphqAbMMUkYnxkI/kSeOn2SONo0MmRiGc7//vDiZ1g=",
-        "owner": "nikitabobko",
-        "repo": "homebrew-tap",
-        "rev": "5fa4e4b787bdfaa9728e9d2c17cc844d4aa07532",
-        "type": "github"
-      },
-      "original": {
-        "owner": "nikitabobko",
-        "repo": "homebrew-tap",
-        "type": "github"
-      }
-    },
-    "homebrew-smctemp": {
-      "flake": false,
-      "locked": {
-        "lastModified": 1779199543,
-        "narHash": "sha256-GuVODS30MrJ+b6iebHZoN5d4bj0Q4ARxpvw4ZLEGd80=",
-        "owner": "narugit",
-        "repo": "homebrew-tap",
-        "rev": "a227f8bf19a28ab589213c581d762f18e0f6077a",
-        "type": "github"
-      },
-      "original": {
-        "owner": "narugit",
-        "repo": "homebrew-tap",
-        "type": "github"
-      }
-    },
     "homebrew-thermalforge": {
       "flake": false,
       "locked": {
@@ -264,11 +184,6 @@
     "root": {
       "inputs": {
         "home-manager": "home-manager",
-        "homebrew-cask": "homebrew-cask",
-        "homebrew-core": "homebrew-core",
-        "homebrew-egoist": "homebrew-egoist",
-        "homebrew-nikitabobko": "homebrew-nikitabobko",
-        "homebrew-smctemp": "homebrew-smctemp",
         "homebrew-thermalforge": "homebrew-thermalforge",
         "neru": "neru",
         "nix-darwin": "nix-darwin",

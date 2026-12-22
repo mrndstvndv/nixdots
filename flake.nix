@@ -11,28 +11,8 @@
     home-manager.inputs.nixpkgs.follows = "nixpkgs";
     nix-homebrew.url = "github:zhaofengli/nix-homebrew";
     nix-homebrew.inputs.brew-src.url = "github:Homebrew/brew/7.0.15";
-    homebrew-core = {
-      url = "github:homebrew/homebrew-core";
-      flake = false;
-    };
-    homebrew-cask = {
-      url = "github:homebrew/homebrew-cask";
-      flake = false;
-    };
-    homebrew-smctemp = {
-      url = "github:narugit/homebrew-tap";
-      flake = false;
-    };
-    homebrew-egoist = {
-      url = "github:egoist/homebrew-tap";
-      flake = false;
-    };
     homebrew-thermalforge = {
       url = "github:ProducerGuy/homebrew-tap";
-      flake = false;
-    };
-    homebrew-nikitabobko = {
-      url = "github:nikitabobko/homebrew-tap";
       flake = false;
     };
 
@@ -53,7 +33,7 @@
 
   };
 
-   outputs = inputs@{ self, nix-darwin, nixpkgs, neru, home-manager, nix-homebrew, homebrew-core, homebrew-cask, homebrew-smctemp, homebrew-egoist, homebrew-thermalforge, homebrew-nikitabobko, piAgent ? null, nixcord }:
+   outputs = inputs@{ self, nix-darwin, nixpkgs, neru, home-manager, nix-homebrew, homebrew-thermalforge, piAgent ? null, nixcord }:
    let
       supportedStandaloneHomeSystems = [
         "aarch64-linux"
@@ -71,18 +51,6 @@
 
       herdrCoreOverlay = final: prev: {
         herdr-core = final.callPackage ./pkgs/herdr-core.nix { };
-      };
-
-      bunVersion = "1.4.0";
-      bunOverlay = final: prev: {
-        # nixpkgs is still on 1.3.13.
-        bun = prev.bun.overrideAttrs (_: {
-          version = bunVersion;
-          src = final.fetchurl {
-            url = "https://github.com/oven-sh/bun/releases/download/bun-v${bunVersion}/bun-darwin-aarch64.zip";
-            hash = "sha256-xmnpf2Fk4cluBwF0jbmN+ndJKQjL2DlMdVcTSnNd44E=";
-          };
-        });
       };
 
       currentStandaloneHomeSystem =
@@ -269,12 +237,12 @@
     # Build darwin flake using:
     # $ darwin-rebuild build --flake .#proputer
     darwinConfigurations."proputer" = nix-darwin.lib.darwinSystem {
-      specialArgs = { inherit home-manager homebrew-core homebrew-cask homebrew-smctemp homebrew-egoist homebrew-thermalforge homebrew-nikitabobko; brew-src = inputs.nix-homebrew.inputs.brew-src; };
+      specialArgs = { inherit home-manager homebrew-thermalforge; brew-src = inputs.nix-homebrew.inputs.brew-src; };
       modules = [ 
         inputs.nix-homebrew.darwinModules.nix-homebrew
         ./modules/nix-homebrew.nix
         ./modules/mount-realme.nix
-        { nixpkgs.overlays = [ androidCliOverlay bunOverlay herdrCoreOverlay ]; }
+        { nixpkgs.overlays = [ androidCliOverlay herdrCoreOverlay ]; }
         neru.darwinModules.default
         { nixpkgs.overlays = [ neru.overlays.default ]; }
         { services.neru.enable = true; }
