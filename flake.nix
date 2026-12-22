@@ -10,7 +10,7 @@
     home-manager.url = "github:nix-community/home-manager";
     home-manager.inputs.nixpkgs.follows = "nixpkgs";
     nix-homebrew.url = "github:zhaofengli/nix-homebrew";
-    nix-homebrew.inputs.brew-src.url = "github:Homebrew/brew/6.0.15";
+    nix-homebrew.inputs.brew-src.url = "github:Homebrew/brew/7.0.15";
     homebrew-core = {
       url = "github:homebrew/homebrew-core";
       flake = false;
@@ -42,9 +42,18 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    nixcord = {
+      url = "github:4evy/nixcord";
+      inputs.nixpkgs.follows = "nixpkgs";
+      inputs.nixpkgs-packages.follows = "nixpkgs";
+      inputs.nixpkgs-ci.follows = "nixpkgs";
+      inputs.home-manager.follows = "home-manager";
+      inputs.nix-darwin.follows = "nix-darwin";
+    };
+
   };
 
-   outputs = inputs@{ self, nix-darwin, nixpkgs, neru, home-manager, nix-homebrew, homebrew-core, homebrew-cask, homebrew-smctemp, homebrew-egoist, homebrew-thermalforge, homebrew-nikitabobko, piAgent ? null }:
+   outputs = inputs@{ self, nix-darwin, nixpkgs, neru, home-manager, nix-homebrew, homebrew-core, homebrew-cask, homebrew-smctemp, homebrew-egoist, homebrew-thermalforge, homebrew-nikitabobko, piAgent ? null, nixcord }:
    let
       supportedStandaloneHomeSystems = [
         "aarch64-linux"
@@ -159,6 +168,7 @@
          home-manager.users.steven = {
            imports = [
              ./darwin/home.nix
+             inputs.nixcord.homeModules.nixcord
            ];
          };
 
@@ -194,6 +204,29 @@
         StandardOutPath = "/var/log/activate-system.log";
       };
 
+      # Home Manager's launchd module wraps agents in a /nix/store shell script
+      # (launchd-certificate-environment), which macOS launchd rejects with
+      # Operation not permitted. Run AeroSpace directly via nix-darwin using
+      # the stable app bundle path (no /bin/sh wrapper) so macOS TCC attributes
+      # Accessibility permission to AeroSpace.app rather than /bin/sh or a
+      # shifting /nix/store path.
+      launchd.user.agents.aerospace = {
+        serviceConfig = {
+          ProgramArguments = [
+            "/Users/steven/Applications/Home Manager Apps/AeroSpace.app/Contents/MacOS/AeroSpace"
+          ];
+          KeepAlive = {
+            SuccessfulExit = false;
+          };
+          RunAtLoad = true;
+          ProcessType = "Interactive";
+          LimitLoadToSessionType = "Aqua";
+          ThrottleInterval = 10;
+          StandardOutPath = "/tmp/aerospace.log";
+          StandardErrorPath = "/tmp/aerospace.err.log";
+        };
+      };
+
       # Set Git commit hash for darwin-version.
       system.configurationRevision = self.rev or self.dirtyRev or null;
 
@@ -212,7 +245,7 @@
     # Build darwin flake using:
     # $ darwin-rebuild build --flake .#proputer
     darwinConfigurations."proputer" = nix-darwin.lib.darwinSystem {
-      specialArgs = { inherit home-manager homebrew-core homebrew-cask homebrew-smctemp homebrew-egoist homebrew-thermalforge homebrew-nikitabobko; };
+      specialArgs = { inherit home-manager homebrew-core homebrew-cask homebrew-smctemp homebrew-egoist homebrew-thermalforge homebrew-nikitabobko; brew-src = inputs.nix-homebrew.inputs.brew-src; };
       modules = [ 
         inputs.nix-homebrew.darwinModules.nix-homebrew
         ./modules/nix-homebrew.nix

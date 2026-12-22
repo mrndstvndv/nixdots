@@ -11,6 +11,7 @@
       ../modules/packages-gui.nix
       ../modules/codex.nix
       ./aerospace.nix
+      ../modules/nixcord.nix
       ../modules/hm-activation-fixes.nix
     ];
 

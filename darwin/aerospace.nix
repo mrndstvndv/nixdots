@@ -2,7 +2,10 @@
 {
   programs.aerospace = {
     enable = true;
-    launchd.enable = true;
+    # Managed by nix-darwin's launchd.user.agents.aerospace in flake.nix;
+    # Home Manager's launchd wrapper invokes a /nix/store shell script that
+    # macOS launchd rejects with Operation not permitted.
+    launchd.enable = false;
     settings = {
       config-version = 2;
       persistent-workspaces = [
@@ -16,7 +19,7 @@
         "8"
         "9"
       ];
-      start-at-login = true;
+      start-at-login = false;
 
       # Ghostty workaround: prevent tabs from being tiled as separate windows
       # https://ghostty.org/docs/help/macos-tiling-wms
@@ -28,7 +31,7 @@
       ];
 
       mode.main.binding = {
-        alt-enter = ''exec-and-forget open -a "/Users/steven/Applications/Home Manager Apps/Ghostty.app"'';
+        alt-enter = "exec-and-forget open -b com.superlogical.rex";
 
         alt-1 = "workspace 1";
         alt-2 = "workspace 2";
@@ -54,6 +57,8 @@
         alt-j = "focus down";
         alt-k = "focus up";
         alt-l = "focus right";
+
+        alt-shift-space = "layout floating tiling";
 
         alt-shift-semicolon = "mode service";
       };

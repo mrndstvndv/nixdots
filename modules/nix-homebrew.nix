@@ -1,4 +1,4 @@
-{ lib, pkgs, homebrew-nikitabobko, homebrew-thermalforge, ... }:
+{ lib, pkgs, brew-src, homebrew-nikitabobko, homebrew-thermalforge, ... }:
 let
   # Upstream thermalforge formula is broken in three ways: requires full
   # Xcode.app (CLT's swift suffices), v0.1.0 tag is missing the icon files,
@@ -28,6 +28,24 @@ in
 
     # User owning the Homebrew prefix
     user = "steven";
+
+    # Homebrew 7.0.14+ runs sandboxed workers through utils/disclaim.rb, which
+    # makes them responsible for their own TCC checks and unable to read the
+    # Nix store; the fatal preinstall sandbox check then blocks all installs.
+    # Keep the sandbox but skip the disclaimer for Nix-managed Homebrew.
+    package =
+      let
+        patched = pkgs.runCommandLocal "brew-7.0.15" { } ''
+          cp -r ${brew-src} "$out"
+          chmod -R u+w "$out"
+          substituteInPlace "$out/Library/Homebrew/extend/os/mac/sandbox.rb" \
+            --replace-fail 'def disclaims_tcc_responsibility? = true' \
+                           'def disclaims_tcc_responsibility? = false' \
+            --replace-fail 'self.class.ruby_command("utils/disclaim.rb", SANDBOX_EXEC, "-p", seatbelt_profile, *args)' \
+                           '[SANDBOX_EXEC, "-p", seatbelt_profile, *args]'
+        '';
+      in
+      patched // { version = "7.0.15"; };
 
     # Keep patched taps in Nix. Homebrew owns the other clones so `brew update`
     # can advance their metadata without changing the flake.
@@ -116,9 +134,12 @@ in
       "helium-browser"
       "telegram"
       "codex"
+      "zed-delta"
       "nikitabobko/tap/aerospace"
       "claude-code@latest"
       "kde-connect"
+      # Removed from homebrew-core; now shipped as a cask.
+      "azure-cli"
     ];
 
     brews = [
@@ -126,7 +147,6 @@ in
       "smctemp"
       "jadx"
       "apktool"
-      "azure-cli"
       "ProducerGuy/tap/thermalforge"
       "oci-cli"
     ];
