@@ -3,12 +3,12 @@ let
   sources = {
     aarch64-darwin = {
       url = "https://dl.google.com/android/cli/latest/darwin_arm64/android";
-      hash = "sha256-D6ND/alDO3x05OuR06GM7GBHeinAFaAY3RiSIqPQ0CA=";
+      hash = "sha256-cAsAY0y/FLDIZ3LfNAAMtNTzc3rbFVtQR1tqmPZWUdU=";
     };
 
     x86_64-linux = {
       url = "https://dl.google.com/android/cli/latest/linux_x86_64/android";
-      hash = "sha256-YGTY6Vgol5i1A0ggFbRyUx0I4oXxftslkS7Pa+pyg7w=";
+      hash = "sha256-nx8W1w+3t2CSB1AWGlHSuR+Cr2STsEuMBsbK2TjXvT0=";
     };
   };
 
@@ -17,7 +17,7 @@ let
 in
 stdenvNoCC.mkDerivation {
   pname = "android-cli";
-  version = "unstable-2026-08-03";
+  version = "unstable-2026-12-12";
 
   src = fetchurl source;
   dontUnpack = true;

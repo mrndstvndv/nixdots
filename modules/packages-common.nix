@@ -26,9 +26,6 @@
     pkgs.unar
     pkgs.neovim
     pkgs.jdk21_headless
-    pkgs.cargo
-    pkgs.rustc
-    pkgs.rustPlatform.rustLibSrc
 
     pkgs.ripgrep
 
