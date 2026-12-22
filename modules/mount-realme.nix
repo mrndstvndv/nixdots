@@ -46,7 +46,11 @@ in
     REALME_UUID="${realmeUuid}"
     if [ -f "$FSTAB" ]; then
       /usr/bin/awk -v uuid="$REALME_UUID" '$1 != "UUID=" uuid { print }' "$FSTAB" > "$FSTAB_TMP"
-      /usr/bin/install -m 0644 "$FSTAB_TMP" "$FSTAB"
+      # Rewrite in place when the content differs. `install` unlinks the old
+      # file first, which has hung activation on this one.
+      if ! /usr/bin/cmp -s "$FSTAB_TMP" "$FSTAB"; then
+        /bin/cat "$FSTAB_TMP" > "$FSTAB"
+      fi
       /bin/rm -f "$FSTAB_TMP"
     fi
   '';
