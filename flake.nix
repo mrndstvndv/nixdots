@@ -49,10 +49,6 @@
         android-cli = final.callPackage ./pkgs/android-cli.nix { };
       };
 
-      herdrCoreOverlay = final: prev: {
-        herdr-core = final.callPackage ./pkgs/herdr-core.nix { };
-      };
-
       currentStandaloneHomeSystem =
         if !(builtins ? currentSystem) then
           throw ''
@@ -242,7 +238,7 @@
         inputs.nix-homebrew.darwinModules.nix-homebrew
         ./modules/nix-homebrew.nix
         ./modules/mount-realme.nix
-        { nixpkgs.overlays = [ androidCliOverlay herdrCoreOverlay ]; }
+        { nixpkgs.overlays = [ androidCliOverlay ]; }
         neru.darwinModules.default
         { nixpkgs.overlays = [ neru.overlays.default ]; }
         { services.neru.enable = true; }

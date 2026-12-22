@@ -9,7 +9,6 @@
 
   home.packages = [
     pkgs.lazygit
-    pkgs.herdr-core
     pkgs.gh
     pkgs.git
     pkgs.uv
@@ -28,10 +27,6 @@
     pkgs.jdk21_headless
 
     pkgs.ripgrep
-
-    # faster ssh
-    pkgs.socat
-    pkgs.mosh
   ];
 
   programs.direnv = {

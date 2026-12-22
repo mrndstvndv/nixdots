@@ -35,14 +35,6 @@
 
       set fish_greeting ""
 
-      # Desktop notification for long-running commands (>1s)
-      function notify_long_cmd --on-event fish_postexec
-        if test "$CMD_DURATION" -ge 10000
-          set -l msg (string replace -a '\n' ' ' -- "$argv")
-          osc-notify "Fish" "$msg"
-        end
-      end
-
       # Helper: update flakes (optionally specific inputs) and rebuild nix-darwin
       function update-darwin-flake
         # Collect optional inputs: `update-darwin-flake nixpkgs home-manager`

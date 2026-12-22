@@ -121,20 +121,16 @@ in
       "helium-browser"
       "telegram"
       "codex"
-      "zed-delta"
       "claude-code@latest"
-      "kde-connect"
       # Removed from homebrew-core; now shipped as a cask.
       "azure-cli"
     ];
 
     brews = [
       "go"
-      "smctemp"
       "jadx"
       "apktool"
       "ProducerGuy/tap/thermalforge"
-      "oci-cli"
     ];
   };
 

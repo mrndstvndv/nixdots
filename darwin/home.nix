@@ -6,7 +6,6 @@
     ]
     ++ [
       ../modules/fish.nix
-      ../modules/tmux.nix
       ../modules/packages-common.nix
       ../modules/packages-gui.nix
       ../modules/codex.nix

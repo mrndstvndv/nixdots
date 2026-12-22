@@ -11,7 +11,6 @@
     ]
     ++ [
       ../modules/fish.nix
-      ../modules/tmux.nix
       ../modules/packages-common.nix
     ];
 
