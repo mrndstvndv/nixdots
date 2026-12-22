@@ -227,6 +227,30 @@
         };
       };
 
+      # Start the detached Rex server on login (with macOS Automatic Login if
+      # headless reboot access is needed) so shells inherit the gui/501 session,
+      # SSH_AUTH_SOCK, and unlocked Login Keychain (for agy/ssh). Wait for
+      # /nix/store first so restored fish sessions find ~/.nix-profile/bin/fish.
+      launchd.user.agents.rex-server = {
+        serviceConfig = {
+          ProgramArguments = [
+            "/bin/sh"
+            "-c"
+            ''/bin/wait4path /nix/store && exec "/Users/steven/Library/Application Support/com.superlogical.rex/RexServer/Versions/Current/Rex Server.app/Contents/MacOS/rex" server start --tailscale --tailscale-hostname stevens-mac-mini-rex''
+          ];
+          EnvironmentVariables = {
+            PATH = "/run/current-system/sw/bin:/Users/steven/.nix-profile/bin:/nix/var/nix/profiles/default/bin:/opt/homebrew/bin:/opt/homebrew/sbin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin";
+            SHELL = "/Users/steven/.nix-profile/bin/fish";
+            REX_APP = "/Applications/Rex.app";
+          };
+          RunAtLoad = true;
+          KeepAlive = false;
+          LimitLoadToSessionType = "Aqua";
+          StandardOutPath = "/tmp/rex-server.log";
+          StandardErrorPath = "/tmp/rex-server.err.log";
+        };
+      };
+
       # Set Git commit hash for darwin-version.
       system.configurationRevision = self.rev or self.dirtyRev or null;
 
