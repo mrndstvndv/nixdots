@@ -43,11 +43,6 @@
         end
       end
 
-      # Add bun to PATH if external storage mounted
-      if test -d "/Volumes/realme"
-        fish_add_path --prepend "/Volumes/realme/.bun/bin"
-      end
-
       # Helper: update flakes (optionally specific inputs) and rebuild nix-darwin
       function update-darwin-flake
         # Collect optional inputs: `update-darwin-flake nixpkgs home-manager`

@@ -1,10 +1,10 @@
 { pkgs, lib, config, ... }:
 let
   cfg = config.custom.tmux;
-  statusRight = if pkgs.stdenv.isDarwin
+  statusRight = if pkgs.stdenv.hostPlatform.isDarwin
     then "#(/opt/homebrew/bin/smctemp -c)°"
     else "";
-  statusInterval = if pkgs.stdenv.isDarwin then 2 else 15;
+  statusInterval = if pkgs.stdenv.hostPlatform.isDarwin then 2 else 15;
 in
 {
   options.custom.tmux.statusPosition = lib.mkOption {
